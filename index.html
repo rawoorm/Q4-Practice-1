@@ -8,19 +8,31 @@
 <body>
     <h1>Javascript Conditional Statements</h1>
 
+    <input type="text" class="form-control" id="Age"
+    placeholder="type here...">
+    <button class="btn btn-info" 
+    onclick="checkAge()">Check</button>
+
     <script>
-        if (19 < 18){
+        function checkAge(){
+        var Age = document.getElementById("Age").value;
+
+        if (isNaN(Age) || Age < 0){
+            alert("Please input a valid number.");
+        }
+
+        else if (Age < 18){
             alert("You are underage.");
         }
 
-        else if(21 > 18){
+        else if(Age > 18){
             alert("You are of legal age.");
         }
-
 
         else {
             alert("Age could not be determined.");
         }
+    }
     </script>
     
 </body>
